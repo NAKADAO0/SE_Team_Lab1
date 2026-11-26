@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab1 · 协作设计台</title><link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark">L1</div><div><strong>协作设计台</strong><small>SE WORKFLOW / LAB 01</small></div></div><div class="top-status"><span id="connection" class="pill">连接中</span><button id="import-plan" class="light" type="button">运行 Lab2 计划</button><button id="new" class="light" type="button">＋ 新建讨论</button></div></header>
+<main class="shell">
+<section class="conversation" aria-label="智能对话">
+  <header class="section-head"><div><p class="eyebrow">DISCUSSION ROOM</p><h1>智能对话</h1></div><span id="room-state" class="pill">待开始</span></header>
+  <div id="chat" class="messages" aria-live="polite">
+    <div class="empty-chat"><b>工作组已准备就绪</b><p>输入产品想法或载入说明书。讨论中可随时发言，暂停下一步并加入上下文。</p></div>
+  </div>
+  <form id="compose" class="composer">
+    <label for="human-note" id="compose-label">产品想法</label><textarea id="human-note" rows="2" maxlength="3000" placeholder="例如：为本校学生提供会议室预约…" required></textarea>
+    <label id="note-kind-wrap" hidden>发言类型 <select id="note-kind"><option value="background">补充背景</option><option value="alternative">提出新方案</option><option value="goal">修改待确认目标</option></select></label>
+    <div class="composer-actions"><button id="resume" class="light" type="button" hidden>继续讨论</button><button id="send" class="primary">开始讨论 <span aria-hidden="true">↗</span></button></div>
+  </form>
+</section>
+<section class="workspace" aria-label="工作流与产物">
+  <header class="hero"><p class="eyebrow">PROJECT WORKSPACE</p><h2 id="project">从想法到设计规格</h2><p>围绕同一份规格组织多角色讨论、人工确认和 Lab2 交接。</p><div id="notice" role="status" aria-live="polite"></div></header>
+  <div class="workspace-body">
+    <section class="card" aria-label="工作流进程">
+      <div class="card-title"><div><p class="eyebrow">WORKFLOW</p><h3>工作流与进程</h3></div><div id="phase-detail" class="pill">等待输入</div></div>
+      <ol id="flow" class="flow"></ol>
+      <ol id="waves" class="waves" aria-label="本阶段的 Agent 派发批次"></ol>
+    </section>
+    <section class="card" id="execution-tasks" hidden aria-label="Lab2 执行任务"></section>
+    <div class="right-grid" id="design-panels">
+      <section class="card source-panel"><div class="card-title"><div><p class="eyebrow">DESIGN SPEC</p><h3>规格工作区</h3></div><button id="sample" class="light" type="button">载入案例</button></div>
+        <label for="source">规格说明书 <span>Markdown / JSON / TXT</span></label>
+        <textarea id="source" rows="8" maxlength="20000" spellcheck="false" placeholder="可以先从一段想法开始，也可以粘贴已有说明书。"></textarea>
+        <div class="source-actions"><label for="mode">执行方式 <select id="mode"><option value="demo">规则演示</option><option value="live" disabled>DeepSeek 实时</option></select></label><label>讨论方式 <select id="discussion-mode"><option value="roundtable">双轮圆桌</option><option value="relay">单线接力</option></select></label><button id="revise" class="light" hidden type="button">提交修订并复审</button></div>
+        <section id="artifact" hidden><div class="artifact-head"><h4>结构化草稿</h4><button id="use-draft" class="light" hidden type="button">放入编辑器</button></div><details><summary>查看当前 DesignSpec JSON</summary><pre id="spec-json"></pre></details><div id="issues"></div></section>
+      </section>
+      <section class="card roster-panel"><div class="card-title"><div><p class="eyebrow">TEAM</p><h3>九类 Agent</h3></div></div><ul id="roster" class="roster"></ul></section>
+    </div>
+    <section class="card" id="proposal-panel" hidden>
+      <h3>主管提案</h3><div id="proposal-report"></div>
+      <form id="decision-form" hidden>
+        <h4 id="issue-title"></h4>
+        <label for="decision-choice">采纳的方案（可自拟）</label><input id="decision-choice" list="decision-options" maxlength="3000" required><datalist id="decision-options"></datalist>
+        <label for="decision-reason">取舍依据</label><textarea id="decision-reason" maxlength="3000" rows="2" required></textarea>
+        <label for="decision-context">补充背景（选填）</label><textarea id="decision-context" maxlength="3000" rows="2"></textarea>
+        <button class="primary" type="submit">确认此项裁决</button>
+      </form>
+    </section>
+    <section class="card decision" aria-label="确认与交接"><div><p class="eyebrow">HUMAN CHECKPOINT</p><h3 id="gate-title">人工关卡与交接</h3><p id="gate-note">确认目标后开始讨论；负责人逐项裁决重大分歧，随后确认需求基线与设计。</p></div><div class="gate-controls"><button id="approve" class="primary" type="button" hidden>确认</button><button id="continue-lab2" class="primary" type="button" hidden>进入任务分解与编排 →</button><a id="handoff" class="primary" hidden>导出给 Lab2 ↓</a></div></section>
+  </div>
+</section>
+</main>
+<dialog id="import-dialog">
+  <form id="import-form" class="import-form">
+    <header class="card-title"><div><p class="eyebrow">LAB2 EXECUTION PLAN</p><h3>导入并运行 Lab2 计划</h3></div><button id="close-import" class="light" type="button">关闭</button></header>
+    <p>请选择 Lab2 在「确认版本」后导出的 JSON。Agent 按计划批次运行并生成待复核草稿。<a href="/lab2-demo-plan.json" download>下载会议室样例计划</a></p>
+    <label for="plan-file">Lab2 计划包 <input id="plan-file" type="file" accept=".json,application/json" required></label>
+    <label for="execution-mode">执行方式 <select id="execution-mode"><option value="demo">规则演示</option><option value="live" disabled>DeepSeek 实时</option></select></label>
+    <details><summary>自定义 Agent 映射（可选）</summary><label for="agent-map">按角色、阶段或任务覆盖默认映射</label><textarea id="agent-map" rows="3" placeholder='{"qa":"tester","stage:integrate":"delivery","task:T-01":"architect"}'></textarea></details>
+    <p id="import-error" role="alert"></p>
+    <button id="start-execution" class="primary">开始 Agent 派发</button>
+  </form>
+</dialog>
+<script type="module" src="/studio.js"></script>
+</body></html>

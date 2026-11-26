@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>载入 Lab1 演示记录</title></head>
+<body><main><h1>载入 Lab1 演示记录</h1><p id="status" role="status">正在查找已保存的演示记录…</p><a href="/">返回 Lab1 工作台</a></main>
+<script>
+(async () => {
+  const run = new URLSearchParams(location.search).get('run') ?? '4df5c87159aa46';
+  const status = document.querySelector('#status');
+  if (!/^[a-f0-9]{14}$/.test(run)) { status.textContent = '演示记录编号无效。'; return; }
+  try {
+    const response = await fetch('/api/runs/' + run, {cache: 'no-store'});
+    if (!response.ok || (await response.json()).id !== run) throw new Error();
+    localStorage.setItem('se.lab1.last', run);
+    location.replace('/');
+  } catch {
+    status.textContent = '暂时无法载入这条记录，请检查 Lab1 服务和浏览器存储设置。';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1990 @@
+{
+  "plan_id": "PLAN-F13932AAD7",
+  "revision": 1,
+  "status": "confirmed",
+  "plan": {
+    "schema_version": "1.0",
+    "plan_id": "PLAN-F13932AAD7",
+    "revision": 1,
+    "spec_ref": {
+      "spec_id": "SPEC-DC40EE87F5",
+      "version": 1
+    },
+    "template_ref": {
+      "template_id": "default",
+      "version": 1
+    },
+    "config": {
+      "max_concurrency": 2,
+      "role_capacity": {
+        "backend": 1,
+        "frontend": 1,
+        "qa": 1
+      },
+      "ordering": [
+        "priority",
+        "task_id"
+      ]
+    },
+    "generation_mode": "offline_rule",
+    "tasks": [
+      {
+        "id": "T-CONTRACT",
+        "title": "定义 校园会议室预约 MVP 接口契约与数据模型",
+        "description": "统一接口字段、错误码与数据一致性规则，供前后端并行实现与验证对照。",
+        "requirement_ids": [
+          "R-MR-01",
+          "R-MR-02",
+          "R-MR-03",
+          "R-MR-04"
+        ],
+        "module_ids": [
+          "M-MR-BOOK",
+          "M-MR-LIFECYCLE"
+        ],
+        "design_refs": [
+          "I-MR-SEARCH",
+          "I-MR-BOOK",
+          "I-MR-CANCEL",
+          "I-MR-CHECKIN"
+        ],
+        "kind": "support",
+        "stage": "design",
+        "role": "backend",
+        "inputs": [
+          {
+            "source": "design",
+            "ref": "I-MR-SEARCH",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-BOOK",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CANCEL",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CHECKIN",
+            "type": "design_contract"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "O-CONTRACT",
+            "type": "design_contract",
+            "description": "校园会议室预约 MVP 接口契约与数据规则基线"
+          }
+        ],
+        "acceptance": [
+          "全部接口入参、出参与错误码定义写入契约",
+          "数据实体与一致性约束可供下游实现直接消费"
+        ],
+        "depends_on": [],
+        "priority": 0,
+        "estimated_effort": {
+          "value": 4,
+          "unit": "人时",
+          "basis": "梳理规格接口与数据实体契约"
+        }
+      },
+      {
+        "id": "T-R-MR-01-API",
+        "title": "实现学生可按时间查空闲会议室并查看…接口",
+        "description": "完成需求 R-MR-01「学生可按时间查空闲会议室并查看位置」对应的业务接口、数据持久化与异常处理。",
+        "requirement_ids": [
+          "R-MR-01"
+        ],
+        "module_ids": [
+          "M-MR-SEARCH"
+        ],
+        "design_refs": [
+          "I-MR-SEARCH",
+          "I-MR-BOOK",
+          "I-MR-CANCEL",
+          "I-MR-CHECKIN"
+        ],
+        "kind": "implementation",
+        "stage": "implement",
+        "role": "backend",
+        "inputs": [
+          {
+            "source": "design",
+            "ref": "I-MR-SEARCH",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-BOOK",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CANCEL",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CHECKIN",
+            "type": "design_contract"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-CONTRACT/O-CONTRACT",
+            "type": "design_contract"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "O-R-MR-01-API",
+            "type": "implementation",
+            "description": "学生可按时间查空闲会议室并查看位置 的服务端接口实现"
+          }
+        ],
+        "acceptance": [
+          "搜索结果只显示所选区间无有效预约的会议室",
+          "列表展示楼栋和房间号"
+        ],
+        "depends_on": [
+          {
+            "task_id": "T-CONTRACT",
+            "reason": "依据已冻结的接口契约与数据规则实现"
+          }
+        ],
+        "priority": 1,
+        "estimated_effort": {
+          "value": 8,
+          "unit": "人时",
+          "basis": "依据需求 R-MR-01 业务规则与接口复杂度"
+        }
+      },
+      {
+        "id": "T-R-MR-01-UI",
+        "title": "开发学生可按时间查空闲会议室并查看…界面",
+        "description": "实现需求 R-MR-01「学生可按时间查空闲会议室并查看位置」对应的页面视图、表单校验、加载与异常提示。",
+        "requirement_ids": [
+          "R-MR-01"
+        ],
+        "module_ids": [
+          "M-MR-SEARCH"
+        ],
+        "design_refs": [
+          "I-MR-SEARCH",
+          "I-MR-BOOK"
+        ],
+        "kind": "implementation",
+        "stage": "implement",
+        "role": "frontend",
+        "inputs": [
+          {
+            "source": "design",
+            "ref": "I-MR-SEARCH",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-BOOK",
+            "type": "design_contract"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-CONTRACT/O-CONTRACT",
+            "type": "design_contract"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "O-R-MR-01-UI",
+            "type": "implementation",
+            "description": "学生可按时间查空闲会议室并查看位置 的前端页面实现"
+          }
+        ],
+        "acceptance": [
+          "搜索结果只显示所选区间无有效预约的会议室（界面状态与错误提示可操作）"
+        ],
+        "depends_on": [
+          {
+            "task_id": "T-CONTRACT",
+            "reason": "按契约字段并行开发前端交互与状态"
+          }
+        ],
+        "priority": 1,
+        "estimated_effort": {
+          "value": 6,
+          "unit": "人时",
+          "basis": "依据需求 R-MR-01 交互视图与状态处理"
+        }
+      },
+      {
+        "id": "T-R-MR-01-VERIFY",
+        "title": "验证学生可按时间查空闲会议室并查看…",
+        "description": "对照需求 R-MR-01「学生可按时间查空闲会议室并查看位置」的验收条件验证正常路径、权限与失败处理。",
+        "requirement_ids": [
+          "R-MR-01"
+        ],
+        "module_ids": [
+          "M-MR-SEARCH"
+        ],
+        "design_refs": [
+          "I-MR-SEARCH",
+          "I-MR-BOOK",
+          "I-MR-CANCEL",
+          "I-MR-CHECKIN"
+        ],
+        "kind": "verification",
+        "stage": "verify",
+        "role": "qa",
+        "inputs": [
+          {
+            "source": "design",
+            "ref": "I-MR-SEARCH",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-BOOK",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CANCEL",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CHECKIN",
+            "type": "design_contract"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-R-MR-01-API/O-R-MR-01-API",
+            "type": "implementation"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-R-MR-01-UI/O-R-MR-01-UI",
+            "type": "implementation"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "O-R-MR-01-VERIFY",
+            "type": "verification_report",
+            "description": "需求 R-MR-01 验收测试报告"
+          }
+        ],
+        "acceptance": [
+          "搜索结果只显示所选区间无有效预约的会议室",
+          "列表展示楼栋和房间号"
+        ],
+        "depends_on": [
+          {
+            "task_id": "T-R-MR-01-API",
+            "reason": "需要可调用的服务端接口实现"
+          },
+          {
+            "task_id": "T-R-MR-01-UI",
+            "reason": "需要可操作的前端界面实现"
+          }
+        ],
+        "priority": 2,
+        "estimated_effort": {
+          "value": 4,
+          "unit": "人时",
+          "basis": "覆盖需求 R-MR-01 正常与边界测试"
+        }
+      },
+      {
+        "id": "T-R-MR-02-API",
+        "title": "实现学生直接提交预约接口",
+        "description": "完成需求 R-MR-02「学生直接提交预约，允许跨天，同一房间时间不得重叠」对应的业务接口、数据持久化与异常处理。",
+        "requirement_ids": [
+          "R-MR-02"
+        ],
+        "module_ids": [
+          "M-MR-BOOK"
+        ],
+        "design_refs": [
+          "I-MR-SEARCH",
+          "I-MR-BOOK",
+          "I-MR-CANCEL",
+          "I-MR-CHECKIN"
+        ],
+        "kind": "implementation",
+        "stage": "implement",
+        "role": "backend",
+        "inputs": [
+          {
+            "source": "design",
+            "ref": "I-MR-SEARCH",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-BOOK",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CANCEL",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CHECKIN",
+            "type": "design_contract"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-CONTRACT/O-CONTRACT",
+            "type": "design_contract"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "O-R-MR-02-API",
+            "type": "implementation",
+            "description": "学生直接提交预约，允许跨天，同一房间时间不得重叠 的服务端接口实现"
+          }
+        ],
+        "acceptance": [
+          "开始时间早于结束时间时允许跨天",
+          "同区间冲突请求只成功一个，另一个返回冲突"
+        ],
+        "depends_on": [
+          {
+            "task_id": "T-CONTRACT",
+            "reason": "依据已冻结的接口契约与数据规则实现"
+          }
+        ],
+        "priority": 1,
+        "estimated_effort": {
+          "value": 8,
+          "unit": "人时",
+          "basis": "依据需求 R-MR-02 业务规则与接口复杂度"
+        }
+      },
+      {
+        "id": "T-R-MR-02-VERIFY",
+        "title": "验证学生直接提交预约",
+        "description": "对照需求 R-MR-02「学生直接提交预约，允许跨天，同一房间时间不得重叠」的验收条件验证正常路径、权限与失败处理。",
+        "requirement_ids": [
+          "R-MR-02"
+        ],
+        "module_ids": [
+          "M-MR-BOOK"
+        ],
+        "design_refs": [
+          "I-MR-SEARCH",
+          "I-MR-BOOK",
+          "I-MR-CANCEL",
+          "I-MR-CHECKIN"
+        ],
+        "kind": "verification",
+        "stage": "verify",
+        "role": "qa",
+        "inputs": [
+          {
+            "source": "design",
+            "ref": "I-MR-SEARCH",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-BOOK",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CANCEL",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CHECKIN",
+            "type": "design_contract"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-R-MR-02-API/O-R-MR-02-API",
+            "type": "implementation"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "O-R-MR-02-VERIFY",
+            "type": "verification_report",
+            "description": "需求 R-MR-02 验收测试报告"
+          }
+        ],
+        "acceptance": [
+          "开始时间早于结束时间时允许跨天",
+          "同区间冲突请求只成功一个，另一个返回冲突"
+        ],
+        "depends_on": [
+          {
+            "task_id": "T-R-MR-02-API",
+            "reason": "需要可调用的服务端接口实现"
+          }
+        ],
+        "priority": 2,
+        "estimated_effort": {
+          "value": 4,
+          "unit": "人时",
+          "basis": "覆盖需求 R-MR-02 正常与边界测试"
+        }
+      },
+      {
+        "id": "T-R-MR-03-API",
+        "title": "实现学生取消自己的预约接口",
+        "description": "完成需求 R-MR-03「学生取消自己的预约，释放对应时段」对应的业务接口、数据持久化与异常处理。",
+        "requirement_ids": [
+          "R-MR-03"
+        ],
+        "module_ids": [
+          "M-MR-BOOK"
+        ],
+        "design_refs": [
+          "I-MR-SEARCH",
+          "I-MR-BOOK",
+          "I-MR-CANCEL",
+          "I-MR-CHECKIN"
+        ],
+        "kind": "implementation",
+        "stage": "implement",
+        "role": "backend",
+        "inputs": [
+          {
+            "source": "design",
+            "ref": "I-MR-SEARCH",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-BOOK",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CANCEL",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CHECKIN",
+            "type": "design_contract"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-CONTRACT/O-CONTRACT",
+            "type": "design_contract"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "O-R-MR-03-API",
+            "type": "implementation",
+            "description": "学生取消自己的预约，释放对应时段 的服务端接口实现"
+          }
+        ],
+        "acceptance": [
+          "取消后状态更新，原时间段可立即再次预约",
+          "重复取消不重复释放"
+        ],
+        "depends_on": [
+          {
+            "task_id": "T-CONTRACT",
+            "reason": "依据已冻结的接口契约与数据规则实现"
+          }
+        ],
+        "priority": 1,
+        "estimated_effort": {
+          "value": 8,
+          "unit": "人时",
+          "basis": "依据需求 R-MR-03 业务规则与接口复杂度"
+        }
+      },
+      {
+        "id": "T-R-MR-03-VERIFY",
+        "title": "验证学生取消自己的预约",
+        "description": "对照需求 R-MR-03「学生取消自己的预约，释放对应时段」的验收条件验证正常路径、权限与失败处理。",
+        "requirement_ids": [
+          "R-MR-03"
+        ],
+        "module_ids": [
+          "M-MR-BOOK"
+        ],
+        "design_refs": [
+          "I-MR-SEARCH",
+          "I-MR-BOOK",
+          "I-MR-CANCEL",
+          "I-MR-CHECKIN"
+        ],
+        "kind": "verification",
+        "stage": "verify",
+        "role": "qa",
+        "inputs": [
+          {
+            "source": "design",
+            "ref": "I-MR-SEARCH",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-BOOK",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CANCEL",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CHECKIN",
+            "type": "design_contract"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-R-MR-03-API/O-R-MR-03-API",
+            "type": "implementation"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "O-R-MR-03-VERIFY",
+            "type": "verification_report",
+            "description": "需求 R-MR-03 验收测试报告"
+          }
+        ],
+        "acceptance": [
+          "取消后状态更新，原时间段可立即再次预约",
+          "重复取消不重复释放"
+        ],
+        "depends_on": [
+          {
+            "task_id": "T-R-MR-03-API",
+            "reason": "需要可调用的服务端接口实现"
+          }
+        ],
+        "priority": 2,
+        "estimated_effort": {
+          "value": 4,
+          "unit": "人时",
+          "basis": "覆盖需求 R-MR-03 正常与边界测试"
+        }
+      },
+      {
+        "id": "T-R-MR-04-API",
+        "title": "实现到开始时间后如超过约定时长且未…接口",
+        "description": "完成需求 R-MR-04「到开始时间后如超过约定时长且未签到，则释放预约」对应的业务接口、数据持久化与异常处理。",
+        "requirement_ids": [
+          "R-MR-04"
+        ],
+        "module_ids": [
+          "M-MR-LIFECYCLE"
+        ],
+        "design_refs": [
+          "I-MR-SEARCH",
+          "I-MR-BOOK",
+          "I-MR-CANCEL",
+          "I-MR-CHECKIN"
+        ],
+        "kind": "implementation",
+        "stage": "implement",
+        "role": "backend",
+        "inputs": [
+          {
+            "source": "design",
+            "ref": "I-MR-SEARCH",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-BOOK",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CANCEL",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CHECKIN",
+            "type": "design_contract"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-CONTRACT/O-CONTRACT",
+            "type": "design_contract"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "O-R-MR-04-API",
+            "type": "implementation",
+            "description": "到开始时间后如超过约定时长且未签到，则释放预约 的服务端接口实现"
+          }
+        ],
+        "acceptance": [
+          "测试假设为开始后 15 分钟",
+          "已签到、已取消或已释放的预约不受再次检查影响"
+        ],
+        "depends_on": [
+          {
+            "task_id": "T-CONTRACT",
+            "reason": "依据已冻结的接口契约与数据规则实现"
+          }
+        ],
+        "priority": 1,
+        "estimated_effort": {
+          "value": 8,
+          "unit": "人时",
+          "basis": "依据需求 R-MR-04 业务规则与接口复杂度"
+        }
+      },
+      {
+        "id": "T-R-MR-04-VERIFY",
+        "title": "验证到开始时间后如超过约定时长且未…",
+        "description": "对照需求 R-MR-04「到开始时间后如超过约定时长且未签到，则释放预约」的验收条件验证正常路径、权限与失败处理。",
+        "requirement_ids": [
+          "R-MR-04"
+        ],
+        "module_ids": [
+          "M-MR-LIFECYCLE"
+        ],
+        "design_refs": [
+          "I-MR-SEARCH",
+          "I-MR-BOOK",
+          "I-MR-CANCEL",
+          "I-MR-CHECKIN"
+        ],
+        "kind": "verification",
+        "stage": "verify",
+        "role": "qa",
+        "inputs": [
+          {
+            "source": "design",
+            "ref": "I-MR-SEARCH",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-BOOK",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CANCEL",
+            "type": "design_contract"
+          },
+          {
+            "source": "design",
+            "ref": "I-MR-CHECKIN",
+            "type": "design_contract"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-R-MR-04-API/O-R-MR-04-API",
+            "type": "implementation"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "O-R-MR-04-VERIFY",
+            "type": "verification_report",
+            "description": "需求 R-MR-04 验收测试报告"
+          }
+        ],
+        "acceptance": [
+          "测试假设为开始后 15 分钟",
+          "已签到、已取消或已释放的预约不受再次检查影响"
+        ],
+        "depends_on": [
+          {
+            "task_id": "T-R-MR-04-API",
+            "reason": "需要可调用的服务端接口实现"
+          }
+        ],
+        "priority": 2,
+        "estimated_effort": {
+          "value": 4,
+          "unit": "人时",
+          "basis": "覆盖需求 R-MR-04 正常与边界测试"
+        }
+      },
+      {
+        "id": "T-E2E",
+        "title": "端到端联调与 校园会议室预约 MVP 整体验收",
+        "description": "串联 校园会议室预约 MVP 全部核心业务链路，验证跨模块数据一致性与交付质量。",
+        "requirement_ids": [
+          "R-MR-01",
+          "R-MR-02",
+          "R-MR-03",
+          "R-MR-04"
+        ],
+        "module_ids": [
+          "M-MR-SEARCH",
+          "M-MR-BOOK",
+          "M-MR-LIFECYCLE"
+        ],
+        "design_refs": [
+          "I-MR-SEARCH",
+          "I-MR-BOOK",
+          "I-MR-CANCEL",
+          "I-MR-CHECKIN"
+        ],
+        "kind": "integration",
+        "stage": "integrate",
+        "role": "qa",
+        "inputs": [
+          {
+            "source": "task_output",
+            "ref": "T-R-MR-01-VERIFY/O-R-MR-01-VERIFY",
+            "type": "verification_report"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-R-MR-02-VERIFY/O-R-MR-02-VERIFY",
+            "type": "verification_report"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-R-MR-03-VERIFY/O-R-MR-03-VERIFY",
+            "type": "verification_report"
+          },
+          {
+            "source": "task_output",
+            "ref": "T-R-MR-04-VERIFY/O-R-MR-04-VERIFY",
+            "type": "verification_report"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "O-E2E",
+            "type": "integration_report",
+            "description": "校园会议室预约 MVP 端到端集成验收报告"
+          }
+        ],
+        "acceptance": [
+          "串联 4 项需求的完整端到端流程全部通过并保留测试记录"
+        ],
+        "depends_on": [
+          {
+            "task_id": "T-R-MR-01-VERIFY",
+            "reason": "依赖各模块验证报告全部通过"
+          },
+          {
+            "task_id": "T-R-MR-02-VERIFY",
+            "reason": "依赖各模块验证报告全部通过"
+          },
+          {
+            "task_id": "T-R-MR-03-VERIFY",
+            "reason": "依赖各模块验证报告全部通过"
+          },
+          {
+            "task_id": "T-R-MR-04-VERIFY",
+            "reason": "依赖各模块验证报告全部通过"
+          }
+        ],
+        "priority": 3,
+        "estimated_effort": {
+          "value": 4,
+          "unit": "人时",
+          "basis": "端到端联调与回归验收"
+        }
+      }
+    ],
+    "assumptions": [
+      "遵循规格约束：约束：首期为单校区网页端，复用学校登录。",
+      "遵循规格约束：约束：时间统一使用校区时区；跨自然日不重置预约。",
+      "遵循规格约束：约束：API 端点、签到入口和 15 分钟超时仅为交接测试假设。"
+    ],
+    "clarifications": [],
+    "spec": {
+      "schema_version": "1.0",
+      "spec_id": "SPEC-DC40EE87F5",
+      "version": 1,
+      "product": "校园会议室预约 MVP",
+      "scope": {
+        "goal": "面向本校学生，支持查找空闲会议室及位置、直接预约、取消预约与未到场超时释放。允许跨自然日，但开始时间必须早于结束时间。",
+        "included": [
+          "面向本校学生",
+          "支持查找空闲会议室及位置",
+          "直接预约",
+          "取消预约与未到场超时释放",
+          "允许跨自然日",
+          "但开始时间必须早于结束时间"
+        ],
+        "excluded": [
+          "首期不设审批流程，不做候补。",
+          "首轮不做站内提醒、短信提醒或跨学校资源共享。"
+        ]
+      },
+      "requirements": [
+        {
+          "id": "R-MR-01",
+          "goal": "学生可按时间查空闲会议室并查看位置",
+          "acceptance": "搜索结果只显示所选区间无有效预约的会议室；列表展示楼栋和房间号"
+        },
+        {
+          "id": "R-MR-02",
+          "goal": "学生直接提交预约，允许跨天，同一房间时间不得重叠",
+          "acceptance": "开始时间早于结束时间时允许跨天；同区间冲突请求只成功一个，另一个返回冲突"
+        },
+        {
+          "id": "R-MR-03",
+          "goal": "学生取消自己的预约，释放对应时段",
+          "acceptance": "取消后状态更新，原时间段可立即再次预约；重复取消不重复释放"
+        },
+        {
+          "id": "R-MR-04",
+          "goal": "到开始时间后如超过约定时长且未签到，则释放预约",
+          "acceptance": "测试假设为开始后 15 分钟；已签到、已取消或已释放的预约不受再次检查影响"
+        }
+      ],
+      "modules": [
+        {
+          "id": "M-MR-SEARCH",
+          "responsibility": "查询展示：时段筛选、位置展示",
+          "requirement_ids": [
+            "R-MR-01"
+          ]
+        },
+        {
+          "id": "M-MR-BOOK",
+          "responsibility": "预约服务：创建、冲突判定、取消与状态更新",
+          "requirement_ids": [
+            "R-MR-02",
+            "R-MR-03"
+          ]
+        },
+        {
+          "id": "M-MR-LIFECYCLE",
+          "responsibility": "预约状态：签到状态和超时释放",
+          "requirement_ids": [
+            "R-MR-04"
+          ]
+        }
+      ],
+      "design_items": [
+        {
+          "id": "I-MR-SEARCH",
+          "kind": "interface",
+          "description": "GET /rooms/availability 接收开始与结束时间，返回空闲会议室与位置。",
+          "requirement_ids": [
+            "R-MR-01",
+            "R-MR-02",
+            "R-MR-03",
+            "R-MR-04"
+          ]
+        },
+        {
+          "id": "I-MR-BOOK",
+          "kind": "interface",
+          "description": "POST /bookings 提交预约，在同一事务中检查重叠并写入结果。",
+          "requirement_ids": [
+            "R-MR-01",
+            "R-MR-02",
+            "R-MR-03",
+            "R-MR-04"
+          ]
+        },
+        {
+          "id": "I-MR-CANCEL",
+          "kind": "interface",
+          "description": "POST /bookings/{id}/cancel 仅预约者可操作，取消与释放同步。",
+          "requirement_ids": [
+            "R-MR-01",
+            "R-MR-02",
+            "R-MR-03",
+            "R-MR-04"
+          ]
+        },
+        {
+          "id": "I-MR-CHECKIN",
+          "kind": "interface",
+          "description": "签到与超时释放均校验当前状态，重复执行没有新副作用。",
+          "requirement_ids": [
+            "R-MR-01",
+            "R-MR-02",
+            "R-MR-03",
+            "R-MR-04"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-2",
+          "category": "other",
+          "detail": "约束：首期为单校区网页端，复用学校登录。",
+          "status": "specified"
+        },
+        {
+          "id": "C-3",
+          "category": "other",
+          "detail": "约束：时间统一使用校区时区；跨自然日不重置预约。",
+          "status": "specified"
+        },
+        {
+          "id": "C-4",
+          "category": "other",
+          "detail": "约束：API 端点、签到入口和 15 分钟超时仅为交接测试假设。",
+          "status": "specified"
+        }
+      ]
+    },
+    "normalized_spec": {
+      "schema_version": "1.0",
+      "spec_id": "SPEC-DC40EE87F5",
+      "version": 1,
+      "product": "校园会议室预约 MVP",
+      "scope": {
+        "goal": "面向本校学生，支持查找空闲会议室及位置、直接预约、取消预约与未到场超时释放。允许跨自然日，但开始时间必须早于结束时间。",
+        "included": [
+          "面向本校学生",
+          "支持查找空闲会议室及位置",
+          "直接预约",
+          "取消预约与未到场超时释放",
+          "允许跨自然日",
+          "但开始时间必须早于结束时间"
+        ],
+        "excluded": [
+          "首期不设审批流程，不做候补。",
+          "首轮不做站内提醒、短信提醒或跨学校资源共享。"
+        ]
+      },
+      "requirements": [
+        {
+          "id": "R-MR-01",
+          "goal": "学生可按时间查空闲会议室并查看位置",
+          "acceptance": "搜索结果只显示所选区间无有效预约的会议室；列表展示楼栋和房间号"
+        },
+        {
+          "id": "R-MR-02",
+          "goal": "学生直接提交预约，允许跨天，同一房间时间不得重叠",
+          "acceptance": "开始时间早于结束时间时允许跨天；同区间冲突请求只成功一个，另一个返回冲突"
+        },
+        {
+          "id": "R-MR-03",
+          "goal": "学生取消自己的预约，释放对应时段",
+          "acceptance": "取消后状态更新，原时间段可立即再次预约；重复取消不重复释放"
+        },
+        {
+          "id": "R-MR-04",
+          "goal": "到开始时间后如超过约定时长且未签到，则释放预约",
+          "acceptance": "测试假设为开始后 15 分钟；已签到、已取消或已释放的预约不受再次检查影响"
+        }
+      ],
+      "modules": [
+        {
+          "id": "M-MR-SEARCH",
+          "responsibility": "查询展示：时段筛选、位置展示",
+          "requirement_ids": [
+            "R-MR-01"
+          ]
+        },
+        {
+          "id": "M-MR-BOOK",
+          "responsibility": "预约服务：创建、冲突判定、取消与状态更新",
+          "requirement_ids": [
+            "R-MR-02",
+            "R-MR-03"
+          ]
+        },
+        {
+          "id": "M-MR-LIFECYCLE",
+          "responsibility": "预约状态：签到状态和超时释放",
+          "requirement_ids": [
+            "R-MR-04"
+          ]
+        }
+      ],
+      "design_items": [
+        {
+          "id": "I-MR-SEARCH",
+          "kind": "interface",
+          "description": "GET /rooms/availability 接收开始与结束时间，返回空闲会议室与位置。",
+          "requirement_ids": [
+            "R-MR-01",
+            "R-MR-02",
+            "R-MR-03",
+            "R-MR-04"
+          ]
+        },
+        {
+          "id": "I-MR-BOOK",
+          "kind": "interface",
+          "description": "POST /bookings 提交预约，在同一事务中检查重叠并写入结果。",
+          "requirement_ids": [
+            "R-MR-01",
+            "R-MR-02",
+            "R-MR-03",
+            "R-MR-04"
+          ]
+        },
+        {
+          "id": "I-MR-CANCEL",
+          "kind": "interface",
+          "description": "POST /bookings/{id}/cancel 仅预约者可操作，取消与释放同步。",
+          "requirement_ids": [
+            "R-MR-01",
+            "R-MR-02",
+            "R-MR-03",
+            "R-MR-04"
+          ]
+        },
+        {
+          "id": "I-MR-CHECKIN",
+          "kind": "interface",
+          "description": "签到与超时释放均校验当前状态，重复执行没有新副作用。",
+          "requirement_ids": [
+            "R-MR-01",
+            "R-MR-02",
+            "R-MR-03",
+            "R-MR-04"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-2",
+          "category": "other",
+          "detail": "约束：首期为单校区网页端，复用学校登录。",
+          "status": "specified"
+        },
+        {
+          "id": "C-3",
+          "category": "other",
+          "detail": "约束：时间统一使用校区时区；跨自然日不重置预约。",
+          "status": "specified"
+        },
+        {
+          "id": "C-4",
+          "category": "other",
+          "detail": "约束：API 端点、签到入口和 15 分钟超时仅为交接测试假设。",
+          "status": "specified"
+        }
+      ]
+    },
+    "template": {
+      "template_ref": "default@1",
+      "template_id": "default",
+      "version": 1,
+      "name": "标准交付模板",
+      "description": "按设计、实现、验证、集成四个阶段组织任务；每条范围内需求配置实现与验证任务。",
+      "stages": [
+        "design",
+        "implement",
+        "verify",
+        "integrate"
+      ],
+      "allowed_roles": [
+        "backend",
+        "frontend",
+        "qa"
+      ],
+      "require_verification": true,
+      "max_concurrency": 2,
+      "role_capacity": {
+        "backend": 1,
+        "frontend": 1,
+        "qa": 1
+      },
+      "ordering": [
+        "priority",
+        "task_id"
+      ],
+      "config": {
+        "max_concurrency": 2,
+        "role_capacity": {
+          "backend": 1,
+          "frontend": 1,
+          "qa": 1
+        }
+      }
+    },
+    "capacity": 2,
+    "status": "confirmed",
+    "trace": {
+      "mode": "offline_rule",
+      "attempts": 1,
+      "prompt_version": "rule-v2"
+    }
+  },
+  "confirmation": {
+    "revision": 1,
+    "execution_plan_id": "EXE-PLAN-F13932AAD7-r1-d894ad7b"
+  },
+  "execution": {
+    "compiled": true,
+    "execution_plan_id": "EXE-PLAN-F13932AAD7-r1-d894ad7b",
+    "plan_id": "PLAN-F13932AAD7",
+    "revision": 1,
+    "plan_ref": {
+      "plan_id": "PLAN-F13932AAD7",
+      "revision": 1,
+      "execution_plan_id": "EXE-PLAN-F13932AAD7-r1-d894ad7b",
+      "digest": "df13d75ebbe1b349480d90d701cabd7093fe8c45dacf379a3421cb1593e3b8ab"
+    },
+    "config": {
+      "max_concurrency": 2,
+      "role_capacity": {
+        "backend": 1,
+        "frontend": 1,
+        "qa": 1
+      },
+      "ordering": [
+        "priority",
+        "task_id"
+      ]
+    },
+    "topological_levels": [
+      [
+        "T-CONTRACT"
+      ],
+      [
+        "T-R-MR-01-API",
+        "T-R-MR-01-UI",
+        "T-R-MR-02-API",
+        "T-R-MR-03-API",
+        "T-R-MR-04-API"
+      ],
+      [
+        "T-R-MR-01-VERIFY",
+        "T-R-MR-02-VERIFY",
+        "T-R-MR-03-VERIFY",
+        "T-R-MR-04-VERIFY"
+      ],
+      [
+        "T-E2E"
+      ]
+    ],
+    "batches": [
+      [
+        "T-CONTRACT"
+      ],
+      [
+        "T-R-MR-01-API",
+        "T-R-MR-01-UI"
+      ],
+      [
+        "T-R-MR-02-API",
+        "T-R-MR-01-VERIFY"
+      ],
+      [
+        "T-R-MR-03-API",
+        "T-R-MR-02-VERIFY"
+      ],
+      [
+        "T-R-MR-04-API",
+        "T-R-MR-03-VERIFY"
+      ],
+      [
+        "T-R-MR-04-VERIFY"
+      ],
+      [
+        "T-E2E"
+      ]
+    ],
+    "batch_details": [
+      {
+        "index": 0,
+        "tasks": [
+          "T-CONTRACT"
+        ],
+        "bindings": {
+          "backend": [
+            {
+              "task_id": "T-CONTRACT",
+              "slot": 1
+            }
+          ]
+        },
+        "waiting": [
+          {
+            "task_id": "T-R-MR-01-API",
+            "reason": "等待前置 T-CONTRACT"
+          },
+          {
+            "task_id": "T-R-MR-01-UI",
+            "reason": "等待前置 T-CONTRACT"
+          },
+          {
+            "task_id": "T-R-MR-02-API",
+            "reason": "等待前置 T-CONTRACT"
+          },
+          {
+            "task_id": "T-R-MR-03-API",
+            "reason": "等待前置 T-CONTRACT"
+          },
+          {
+            "task_id": "T-R-MR-04-API",
+            "reason": "等待前置 T-CONTRACT"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "tasks": [
+          "T-R-MR-01-API",
+          "T-R-MR-01-UI"
+        ],
+        "bindings": {
+          "backend": [
+            {
+              "task_id": "T-R-MR-01-API",
+              "slot": 1
+            }
+          ],
+          "frontend": [
+            {
+              "task_id": "T-R-MR-01-UI",
+              "slot": 1
+            }
+          ]
+        },
+        "waiting": [
+          {
+            "task_id": "T-R-MR-02-API",
+            "reason": "全局并发已满"
+          },
+          {
+            "task_id": "T-R-MR-03-API",
+            "reason": "全局并发已满"
+          },
+          {
+            "task_id": "T-R-MR-04-API",
+            "reason": "全局并发已满"
+          },
+          {
+            "task_id": "T-R-MR-01-VERIFY",
+            "reason": "等待前置 T-R-MR-01-API、T-R-MR-01-UI"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "tasks": [
+          "T-R-MR-02-API",
+          "T-R-MR-01-VERIFY"
+        ],
+        "bindings": {
+          "backend": [
+            {
+              "task_id": "T-R-MR-02-API",
+              "slot": 1
+            }
+          ],
+          "qa": [
+            {
+              "task_id": "T-R-MR-01-VERIFY",
+              "slot": 1
+            }
+          ]
+        },
+        "waiting": [
+          {
+            "task_id": "T-R-MR-03-API",
+            "reason": "backend 容量已满"
+          },
+          {
+            "task_id": "T-R-MR-04-API",
+            "reason": "backend 容量已满"
+          },
+          {
+            "task_id": "T-R-MR-02-VERIFY",
+            "reason": "等待前置 T-R-MR-02-API"
+          },
+          {
+            "task_id": "T-E2E",
+            "reason": "等待前置 T-R-MR-01-VERIFY、T-R-MR-02-VERIFY、T-R-MR-03-VERIFY、T-R-MR-04-VERIFY"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "tasks": [
+          "T-R-MR-03-API",
+          "T-R-MR-02-VERIFY"
+        ],
+        "bindings": {
+          "backend": [
+            {
+              "task_id": "T-R-MR-03-API",
+              "slot": 1
+            }
+          ],
+          "qa": [
+            {
+              "task_id": "T-R-MR-02-VERIFY",
+              "slot": 1
+            }
+          ]
+        },
+        "waiting": [
+          {
+            "task_id": "T-R-MR-04-API",
+            "reason": "backend 容量已满"
+          },
+          {
+            "task_id": "T-R-MR-03-VERIFY",
+            "reason": "等待前置 T-R-MR-03-API"
+          },
+          {
+            "task_id": "T-E2E",
+            "reason": "等待前置 T-R-MR-02-VERIFY、T-R-MR-03-VERIFY、T-R-MR-04-VERIFY"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "tasks": [
+          "T-R-MR-04-API",
+          "T-R-MR-03-VERIFY"
+        ],
+        "bindings": {
+          "backend": [
+            {
+              "task_id": "T-R-MR-04-API",
+              "slot": 1
+            }
+          ],
+          "qa": [
+            {
+              "task_id": "T-R-MR-03-VERIFY",
+              "slot": 1
+            }
+          ]
+        },
+        "waiting": [
+          {
+            "task_id": "T-R-MR-04-VERIFY",
+            "reason": "等待前置 T-R-MR-04-API"
+          },
+          {
+            "task_id": "T-E2E",
+            "reason": "等待前置 T-R-MR-03-VERIFY、T-R-MR-04-VERIFY"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "tasks": [
+          "T-R-MR-04-VERIFY"
+        ],
+        "bindings": {
+          "qa": [
+            {
+              "task_id": "T-R-MR-04-VERIFY",
+              "slot": 1
+            }
+          ]
+        },
+        "waiting": [
+          {
+            "task_id": "T-E2E",
+            "reason": "等待前置 T-R-MR-04-VERIFY"
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "tasks": [
+          "T-E2E"
+        ],
+        "bindings": {
+          "qa": [
+            {
+              "task_id": "T-E2E",
+              "slot": 1
+            }
+          ]
+        },
+        "waiting": []
+      }
+    ],
+    "bindings": [
+      {
+        "task_id": "T-CONTRACT",
+        "global_slot": 1,
+        "role_slot": 1
+      },
+      {
+        "task_id": "T-R-MR-01-API",
+        "global_slot": 1,
+        "role_slot": 1
+      },
+      {
+        "task_id": "T-R-MR-01-UI",
+        "global_slot": 2,
+        "role_slot": 1
+      },
+      {
+        "task_id": "T-R-MR-02-API",
+        "global_slot": 1,
+        "role_slot": 1
+      },
+      {
+        "task_id": "T-R-MR-01-VERIFY",
+        "global_slot": 2,
+        "role_slot": 1
+      },
+      {
+        "task_id": "T-R-MR-03-API",
+        "global_slot": 1,
+        "role_slot": 1
+      },
+      {
+        "task_id": "T-R-MR-02-VERIFY",
+        "global_slot": 2,
+        "role_slot": 1
+      },
+      {
+        "task_id": "T-R-MR-04-API",
+        "global_slot": 1,
+        "role_slot": 1
+      },
+      {
+        "task_id": "T-R-MR-03-VERIFY",
+        "global_slot": 2,
+        "role_slot": 1
+      },
+      {
+        "task_id": "T-R-MR-04-VERIFY",
+        "global_slot": 1,
+        "role_slot": 1
+      },
+      {
+        "task_id": "T-E2E",
+        "global_slot": 1,
+        "role_slot": 1
+      }
+    ],
+    "nodes": [
+      "T-CONTRACT",
+      "T-R-MR-01-API",
+      "T-R-MR-01-UI",
+      "T-R-MR-01-VERIFY",
+      "T-R-MR-02-API",
+      "T-R-MR-02-VERIFY",
+      "T-R-MR-03-API",
+      "T-R-MR-03-VERIFY",
+      "T-R-MR-04-API",
+      "T-R-MR-04-VERIFY",
+      "T-E2E"
+    ],
+    "node_details": [
+      {
+        "task_id": "T-CONTRACT",
+        "role": "backend",
+        "stage": "design",
+        "priority": 0
+      },
+      {
+        "task_id": "T-R-MR-01-API",
+        "role": "backend",
+        "stage": "implement",
+        "priority": 1
+      },
+      {
+        "task_id": "T-R-MR-01-UI",
+        "role": "frontend",
+        "stage": "implement",
+        "priority": 1
+      },
+      {
+        "task_id": "T-R-MR-01-VERIFY",
+        "role": "qa",
+        "stage": "verify",
+        "priority": 2
+      },
+      {
+        "task_id": "T-R-MR-02-API",
+        "role": "backend",
+        "stage": "implement",
+        "priority": 1
+      },
+      {
+        "task_id": "T-R-MR-02-VERIFY",
+        "role": "qa",
+        "stage": "verify",
+        "priority": 2
+      },
+      {
+        "task_id": "T-R-MR-03-API",
+        "role": "backend",
+        "stage": "implement",
+        "priority": 1
+      },
+      {
+        "task_id": "T-R-MR-03-VERIFY",
+        "role": "qa",
+        "stage": "verify",
+        "priority": 2
+      },
+      {
+        "task_id": "T-R-MR-04-API",
+        "role": "backend",
+        "stage": "implement",
+        "priority": 1
+      },
+      {
+        "task_id": "T-R-MR-04-VERIFY",
+        "role": "qa",
+        "stage": "verify",
+        "priority": 2
+      },
+      {
+        "task_id": "T-E2E",
+        "role": "qa",
+        "stage": "integrate",
+        "priority": 3
+      }
+    ],
+    "edges": [
+      {
+        "from": "T-CONTRACT",
+        "to": "T-R-MR-01-API",
+        "reason": "依据已冻结的接口契约与数据规则实现"
+      },
+      {
+        "from": "T-CONTRACT",
+        "to": "T-R-MR-01-UI",
+        "reason": "按契约字段并行开发前端交互与状态"
+      },
+      {
+        "from": "T-R-MR-01-API",
+        "to": "T-R-MR-01-VERIFY",
+        "reason": "需要可调用的服务端接口实现"
+      },
+      {
+        "from": "T-R-MR-01-UI",
+        "to": "T-R-MR-01-VERIFY",
+        "reason": "需要可操作的前端界面实现"
+      },
+      {
+        "from": "T-CONTRACT",
+        "to": "T-R-MR-02-API",
+        "reason": "依据已冻结的接口契约与数据规则实现"
+      },
+      {
+        "from": "T-R-MR-02-API",
+        "to": "T-R-MR-02-VERIFY",
+        "reason": "需要可调用的服务端接口实现"
+      },
+      {
+        "from": "T-CONTRACT",
+        "to": "T-R-MR-03-API",
+        "reason": "依据已冻结的接口契约与数据规则实现"
+      },
+      {
+        "from": "T-R-MR-03-API",
+        "to": "T-R-MR-03-VERIFY",
+        "reason": "需要可调用的服务端接口实现"
+      },
+      {
+        "from": "T-CONTRACT",
+        "to": "T-R-MR-04-API",
+        "reason": "依据已冻结的接口契约与数据规则实现"
+      },
+      {
+        "from": "T-R-MR-04-API",
+        "to": "T-R-MR-04-VERIFY",
+        "reason": "需要可调用的服务端接口实现"
+      },
+      {
+        "from": "T-R-MR-01-VERIFY",
+        "to": "T-E2E",
+        "reason": "依赖各模块验证报告全部通过"
+      },
+      {
+        "from": "T-R-MR-02-VERIFY",
+        "to": "T-E2E",
+        "reason": "依赖各模块验证报告全部通过"
+      },
+      {
+        "from": "T-R-MR-03-VERIFY",
+        "to": "T-E2E",
+        "reason": "依赖各模块验证报告全部通过"
+      },
+      {
+        "from": "T-R-MR-04-VERIFY",
+        "to": "T-E2E",
+        "reason": "依赖各模块验证报告全部通过"
+      }
+    ],
+    "edge_details": [
+      {
+        "from_task": "T-CONTRACT",
+        "to_task": "T-R-MR-01-API"
+      },
+      {
+        "from_task": "T-CONTRACT",
+        "to_task": "T-R-MR-01-UI"
+      },
+      {
+        "from_task": "T-R-MR-01-API",
+        "to_task": "T-R-MR-01-VERIFY"
+      },
+      {
+        "from_task": "T-R-MR-01-UI",
+        "to_task": "T-R-MR-01-VERIFY"
+      },
+      {
+        "from_task": "T-CONTRACT",
+        "to_task": "T-R-MR-02-API"
+      },
+      {
+        "from_task": "T-R-MR-02-API",
+        "to_task": "T-R-MR-02-VERIFY"
+      },
+      {
+        "from_task": "T-CONTRACT",
+        "to_task": "T-R-MR-03-API"
+      },
+      {
+        "from_task": "T-R-MR-03-API",
+        "to_task": "T-R-MR-03-VERIFY"
+      },
+      {
+        "from_task": "T-CONTRACT",
+        "to_task": "T-R-MR-04-API"
+      },
+      {
+        "from_task": "T-R-MR-04-API",
+        "to_task": "T-R-MR-04-VERIFY"
+      },
+      {
+        "from_task": "T-R-MR-01-VERIFY",
+        "to_task": "T-E2E"
+      },
+      {
+        "from_task": "T-R-MR-02-VERIFY",
+        "to_task": "T-E2E"
+      },
+      {
+        "from_task": "T-R-MR-03-VERIFY",
+        "to_task": "T-E2E"
+      },
+      {
+        "from_task": "T-R-MR-04-VERIFY",
+        "to_task": "T-E2E"
+      }
+    ],
+    "blocked": [],
+    "schema_execution_plan": {
+      "schema_version": "1.0",
+      "execution_plan_id": "EXE-PLAN-F13932AAD7-r1-d894ad7b",
+      "plan_ref": {
+        "plan_id": "PLAN-F13932AAD7",
+        "revision": 1
+      },
+      "spec_digest": "e2ed77ffa5dbf330118cd21c571f4da930fda413a7ba8ea054ff6f9d0c0fbdd9",
+      "template_digest": "d8cc410a848afc2ba4a0853263d91d4ded28417a170636315848984fd1ada1ff",
+      "config_digest": "db1e3b8fc5a91d19a377738594a77c922f4a7411fc41749708f02b003b33eaef",
+      "nodes": [
+        {
+          "task_id": "T-CONTRACT",
+          "role": "backend",
+          "stage": "design",
+          "priority": 0
+        },
+        {
+          "task_id": "T-R-MR-01-API",
+          "role": "backend",
+          "stage": "implement",
+          "priority": 1
+        },
+        {
+          "task_id": "T-R-MR-01-UI",
+          "role": "frontend",
+          "stage": "implement",
+          "priority": 1
+        },
+        {
+          "task_id": "T-R-MR-01-VERIFY",
+          "role": "qa",
+          "stage": "verify",
+          "priority": 2
+        },
+        {
+          "task_id": "T-R-MR-02-API",
+          "role": "backend",
+          "stage": "implement",
+          "priority": 1
+        },
+        {
+          "task_id": "T-R-MR-02-VERIFY",
+          "role": "qa",
+          "stage": "verify",
+          "priority": 2
+        },
+        {
+          "task_id": "T-R-MR-03-API",
+          "role": "backend",
+          "stage": "implement",
+          "priority": 1
+        },
+        {
+          "task_id": "T-R-MR-03-VERIFY",
+          "role": "qa",
+          "stage": "verify",
+          "priority": 2
+        },
+        {
+          "task_id": "T-R-MR-04-API",
+          "role": "backend",
+          "stage": "implement",
+          "priority": 1
+        },
+        {
+          "task_id": "T-R-MR-04-VERIFY",
+          "role": "qa",
+          "stage": "verify",
+          "priority": 2
+        },
+        {
+          "task_id": "T-E2E",
+          "role": "qa",
+          "stage": "integrate",
+          "priority": 3
+        }
+      ],
+      "edges": [
+        {
+          "from_task": "T-CONTRACT",
+          "to_task": "T-R-MR-01-API"
+        },
+        {
+          "from_task": "T-CONTRACT",
+          "to_task": "T-R-MR-01-UI"
+        },
+        {
+          "from_task": "T-R-MR-01-API",
+          "to_task": "T-R-MR-01-VERIFY"
+        },
+        {
+          "from_task": "T-R-MR-01-UI",
+          "to_task": "T-R-MR-01-VERIFY"
+        },
+        {
+          "from_task": "T-CONTRACT",
+          "to_task": "T-R-MR-02-API"
+        },
+        {
+          "from_task": "T-R-MR-02-API",
+          "to_task": "T-R-MR-02-VERIFY"
+        },
+        {
+          "from_task": "T-CONTRACT",
+          "to_task": "T-R-MR-03-API"
+        },
+        {
+          "from_task": "T-R-MR-03-API",
+          "to_task": "T-R-MR-03-VERIFY"
+        },
+        {
+          "from_task": "T-CONTRACT",
+          "to_task": "T-R-MR-04-API"
+        },
+        {
+          "from_task": "T-R-MR-04-API",
+          "to_task": "T-R-MR-04-VERIFY"
+        },
+        {
+          "from_task": "T-R-MR-01-VERIFY",
+          "to_task": "T-E2E"
+        },
+        {
+          "from_task": "T-R-MR-02-VERIFY",
+          "to_task": "T-E2E"
+        },
+        {
+          "from_task": "T-R-MR-03-VERIFY",
+          "to_task": "T-E2E"
+        },
+        {
+          "from_task": "T-R-MR-04-VERIFY",
+          "to_task": "T-E2E"
+        }
+      ],
+      "topological_levels": [
+        [
+          "T-CONTRACT"
+        ],
+        [
+          "T-R-MR-01-API",
+          "T-R-MR-01-UI",
+          "T-R-MR-02-API",
+          "T-R-MR-03-API",
+          "T-R-MR-04-API"
+        ],
+        [
+          "T-R-MR-01-VERIFY",
+          "T-R-MR-02-VERIFY",
+          "T-R-MR-03-VERIFY",
+          "T-R-MR-04-VERIFY"
+        ],
+        [
+          "T-E2E"
+        ]
+      ],
+      "batches": [
+        [
+          "T-CONTRACT"
+        ],
+        [
+          "T-R-MR-01-API",
+          "T-R-MR-01-UI"
+        ],
+        [
+          "T-R-MR-02-API",
+          "T-R-MR-01-VERIFY"
+        ],
+        [
+          "T-R-MR-03-API",
+          "T-R-MR-02-VERIFY"
+        ],
+        [
+          "T-R-MR-04-API",
+          "T-R-MR-03-VERIFY"
+        ],
+        [
+          "T-R-MR-04-VERIFY"
+        ],
+        [
+          "T-E2E"
+        ]
+      ],
+      "bindings": [
+        {
+          "task_id": "T-CONTRACT",
+          "global_slot": 1,
+          "role_slot": 1
+        },
+        {
+          "task_id": "T-R-MR-01-API",
+          "global_slot": 1,
+          "role_slot": 1
+        },
+        {
+          "task_id": "T-R-MR-01-UI",
+          "global_slot": 2,
+          "role_slot": 1
+        },
+        {
+          "task_id": "T-R-MR-02-API",
+          "global_slot": 1,
+          "role_slot": 1
+        },
+        {
+          "task_id": "T-R-MR-01-VERIFY",
+          "global_slot": 2,
+          "role_slot": 1
+        },
+        {
+          "task_id": "T-R-MR-03-API",
+          "global_slot": 1,
+          "role_slot": 1
+        },
+        {
+          "task_id": "T-R-MR-02-VERIFY",
+          "global_slot": 2,
+          "role_slot": 1
+        },
+        {
+          "task_id": "T-R-MR-04-API",
+          "global_slot": 1,
+          "role_slot": 1
+        },
+        {
+          "task_id": "T-R-MR-03-VERIFY",
+          "global_slot": 2,
+          "role_slot": 1
+        },
+        {
+          "task_id": "T-R-MR-04-VERIFY",
+          "global_slot": 1,
+          "role_slot": 1
+        },
+        {
+          "task_id": "T-E2E",
+          "global_slot": 1,
+          "role_slot": 1
+        }
+      ],
+      "validation_ref": {
+        "plan_id": "PLAN-F13932AAD7",
+        "revision": 1,
+        "report_digest": "35ba44895288f289234d2868531971089eaf2c9917fd5a65eb6576f56d015b71"
+      }
+    },
+    "validation_ref": "7cd6d0d30e494079a9d4326fa6d22066"
+  },
+  "validation": {
+    "validation_ref": "7cd6d0d30e494079a9d4326fa6d22066",
+    "report_digest": "0e1c329ecc8b476d8cc5800b3e8e1305365d765a1c9443e5e4f01f18cc7d240f",
+    "plan_id": "PLAN-F13932AAD7",
+    "revision": 1,
+    "plan_ref": {
+      "plan_id": "PLAN-F13932AAD7",
+      "revision": 1
+    },
+    "errors": [],
+    "blocking": [],
+    "warnings": [],
+    "coverage": {
+      "requirements": [
+        {
+          "requirement_id": "R-MR-01",
+          "implementation_task_ids": [
+            "T-R-MR-01-API",
+            "T-R-MR-01-UI"
+          ],
+          "verification_task_ids": [
+            "T-R-MR-01-VERIFY"
+          ],
+          "status": "covered"
+        },
+        {
+          "requirement_id": "R-MR-02",
+          "implementation_task_ids": [
+            "T-R-MR-02-API"
+          ],
+          "verification_task_ids": [
+            "T-R-MR-02-VERIFY"
+          ],
+          "status": "covered"
+        },
+        {
+          "requirement_id": "R-MR-03",
+          "implementation_task_ids": [
+            "T-R-MR-03-API"
+          ],
+          "verification_task_ids": [
+            "T-R-MR-03-VERIFY"
+          ],
+          "status": "covered"
+        },
+        {
+          "requirement_id": "R-MR-04",
+          "implementation_task_ids": [
+            "T-R-MR-04-API"
+          ],
+          "verification_task_ids": [
+            "T-R-MR-04-VERIFY"
+          ],
+          "status": "covered"
+        }
+      ],
+      "implementation_ratio": 1.0,
+      "verification_ratio": 1.0
+    }
+  }
+}
